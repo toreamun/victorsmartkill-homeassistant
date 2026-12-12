@@ -1,5 +1,5 @@
 colorlog==6.8.2
 # The version follows pytest-homeassistant in requirements_test.txt
 homeassistant
-pip>=21.3.1
+pip>=26.3
 -r requirements_lint.txt
