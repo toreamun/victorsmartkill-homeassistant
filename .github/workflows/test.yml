@@ -1,0 +1,71 @@
+name: "Test"
+
+on:
+  push:
+    branches:
+      - "master"
+  pull_request:
+    branches:
+      - "master"
+
+permissions: {}
+
+jobs:
+  pytest:
+    name: "pytest (Home Assistant ${{ matrix.homeassistant }})"
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported release (hacs.json) and the one the tests are pinned to
+        homeassistant: ["2026.11.0", "2026.12.2"]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: "pip"
+          cache-dependency-path: requirements*.txt
+
+      # pytest-homeassistant pins Home Assistant to its own version
+      - name: "Install requirements"
+        id: install
+        env:
+          HOMEASSISTANT_VERSION: ${{ matrix.homeassistant }}
+        run: |
+          sed -i "s/^pytest-homeassistant==.*/pytest-homeassistant==${HOMEASSISTANT_VERSION}/" requirements_test.txt
+          python3 -m pip install -r requirements_test.txt
+          installed=$(python3 -c "from homeassistant.const import __version__; print(__version__)")
+          if [ "$installed" != "$HOMEASSISTANT_VERSION" ]; then
+            echo "Home Assistant $installed is installed, not $HOMEASSISTANT_VERSION"
+            exit 1
+          fi
+
+      - name: Run pytest
+        run: python3 -m pytest
+
+  # One check with a fixed name for the ruleset to require, so that it does
+  # not have to change with the Home Assistant versions in the matrix.
+  # always(), so that a failed pytest job cannot skip this job: a skipped job
+  # satisfies a required check.
+  pytest-result:
+    name: "pytest result"
+    needs: pytest
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check that pytest passed for all Home Assistant versions
+        env:
+          RESULT: ${{ needs.pytest.result }}
+        run: |
+          if [ "$RESULT" != "success" ]; then
+            echo "pytest job: $RESULT"
+            exit 1
+          fi
