@@ -16,6 +16,20 @@ Home Assistant integration for Victor Smart-Kill WI-FI electronic mouse and rat 
 
 ![example][exampleimg]
 
+## End of life: Victor cloud shutdown
+
+Victor has announced that the Smart-Kill cloud service ends at the start of 2027 (see [issue #72](https://github.com/toreamun/victorsmartkill-homeassistant/issues/72)). This integration depends on that cloud and will stop working when it shuts down. It will not be developed further.
+
+Others have made local alternatives. They are independent projects. I cannot vouch for them or give support for them:
+
+- **[Wergilius/victor-smart-kill-local](https://github.com/Wergilius/victor-smart-kill-local)**: Home Assistant integration. The trap keeps its original firmware and reports to Home Assistant instead of the cloud, using a DNS override. **Requires each trap's token.** See its [token capture guide](https://github.com/Wergilius/victor-smart-kill-local/blob/main/docs/token-capture.md).
+- **[rbflurry/smart-kill-local](https://github.com/rbflurry/smart-kill-local)**: Node-RED and proxy setup for local reporting. Also requires the token.
+- **[rbflurry/victor-smart-kill-esphome](https://github.com/rbflurry/victor-smart-kill-esphome)**: ESPHome firmware for the trap. Fully local and does not need the token, but the trap must be opened and flashed over USB serial.
+
+**If you want to keep using the traps with their original firmware, capture the tokens now, while the cloud is still running, to be safe.** A trap sends its token with every report, so it can usually also be captured later. But a trap that logs in again, for example after a Wi-Fi change or a reset, can only get its token from the cloud. A trap without a known token can only be used locally after replacing its firmware.
+
+Thanks to everyone who has used and contributed to this integration.
+
 ## Dowload the integration
 ### HACS download (alternative 1)
 
