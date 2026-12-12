@@ -2,36 +2,32 @@ name: Publish
 
 on:
   release:
-    types:
-      - published
-  push:
-    branches:
-      - main
+    types: [published]
+
+permissions: {}
 
 jobs:
   release_zip_file:
-    name: Publish victorsmartkill zip file asset
+    name: Publish victorsmartkill.zip file asset
     runs-on: ubuntu-latest
+    permissions:
+      # To upload the zip file to the release
+      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Upload zip to action
-        uses: actions/upload-artifact@v4
-        if: ${{ github.event_name == 'push' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: victorsmartkill
-          path: '${{ github.workspace }}/custom_components/victorsmartkill'
-      - name: ZIP victorsmartkill directory
-        if: ${{ github.event_name == 'release' }}
-        run: |
-          cd ${{ github.workspace }}/custom_components/victorsmartkill
-          zip victorsmartkill.zip -r ./
+          persist-credentials: false
+
+      - name: ZIP victorsmartkill folder
+        working-directory: custom_components/victorsmartkill
+        run: zip victorsmartkill.zip -r ./
+
+      # Use the runner's GitHub CLI instead of passing a write token to a
+      # third-party action
       - name: Upload zip to release
-        uses: svenstaro/upload-release-action@v2
-        if: ${{ github.event_name == 'release' }}
-        with:
-          repo_token: '${{ secrets.GITHUB_TOKEN }}'
-          file: '${{ github.workspace }}/custom_components/victorsmartkill/victorsmartkill.zip'
-          asset_name: victorsmartkill.zip
-          tag: '${{ github.ref }}'
-          overwrite: true
+        working-directory: custom_components/victorsmartkill
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload --clobber --repo "$GITHUB_REPOSITORY" -- "$TAG" victorsmartkill.zip

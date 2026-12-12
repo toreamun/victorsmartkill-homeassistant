@@ -143,7 +143,9 @@ class VictorSmartKillFlowHandler(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: VictorSmartKillConfigEntry) -> OptionsFlow:
+    def async_get_options_flow(
+        config_entry: VictorSmartKillConfigEntry,  # noqa: ARG004 Signature required by Home Assistant
+    ) -> OptionsFlow:
         """Get the options flow for this handler."""
         return VictorSmartKillOptionsFlowHandler()
 
