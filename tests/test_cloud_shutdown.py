@@ -17,10 +17,7 @@ from custom_components.victorsmartkill.const import DOMAIN
 ISSUE_ID = "cloud_shutdown"
 TRANSLATIONS = Path(integration.__file__).parent / "translations"
 
-pytestmark = [
-    pytest.mark.usefixtures("enable_custom_integrations"),
-    pytest.mark.xfail(strict=True, reason="The warning is not implemented yet"),
-]
+pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 
 def _entry(hass: HomeAssistant, username: str) -> MockConfigEntry:

@@ -18,10 +18,13 @@ from homeassistant.const import (
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util.ssl import client_context
 
 from custom_components.victorsmartkill.const import (
+    CLOUD_SHUTDOWN_ISSUE_ID,
+    CLOUD_SHUTDOWN_URL,
     DEFAULT_UPDATE_INTERVAL_MINUTES,
     DOMAIN,
     EVENT_TRAP_LIST_CHANGED,
@@ -52,6 +55,9 @@ async def async_setup_entry(
 ) -> bool:
     """Set up this integration using UI."""
     _LOGGER.debug("async_setup_entry %s.", entry.title)
+
+    # Before contacting the cloud, so the warning also shows when the cloud is gone.
+    _create_cloud_shutdown_issue(hass)
 
     _migrate_device_identifiers(hass, entry)
 
@@ -90,6 +96,30 @@ async def async_unload_entry(
             unsubscribe()
 
     return is_unloaded
+
+
+async def async_remove_entry(
+    hass: HomeAssistant, entry: VictorSmartKillConfigEntry
+) -> None:
+    """Remove the cloud shutdown warning when the last entry is removed."""
+    _LOGGER.debug("async_remove_entry %s.", entry.title)
+
+    # The removed entry is no longer listed here.
+    if not hass.config_entries.async_entries(DOMAIN):
+        ir.async_delete_issue(hass, DOMAIN, CLOUD_SHUTDOWN_ISSUE_ID)
+
+
+def _create_cloud_shutdown_issue(hass: HomeAssistant) -> None:
+    """Warn that the Victor cloud shuts down and point to alternatives."""
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        CLOUD_SHUTDOWN_ISSUE_ID,
+        is_fixable=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key=CLOUD_SHUTDOWN_ISSUE_ID,
+        learn_more_url=CLOUD_SHUTDOWN_URL,
+    )
 
 
 class VictorSmartKillDataUpdateCoordinator(DataUpdateCoordinator[list[victor.Trap]]):

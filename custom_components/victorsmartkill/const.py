@@ -9,6 +9,11 @@ DOMAIN = "victorsmartkill"
 ISSUE_URL = "https://github.com/toreamun/victorsmartkill-homeassistant/issues"
 
 
+# Repair issue
+CLOUD_SHUTDOWN_ISSUE_ID = "cloud_shutdown"
+CLOUD_SHUTDOWN_URL = "https://github.com/toreamun/victorsmartkill-homeassistant#end-of-life-victor-cloud-shutdown"
+
+
 # Icons
 ICON_COUNTER = "mdi:counter"
 ICON_CAPTURED = "mdi:emoticon-dead-outline"
