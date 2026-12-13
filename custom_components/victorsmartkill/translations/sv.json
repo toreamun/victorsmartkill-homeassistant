@@ -44,8 +44,8 @@
   },
   "issues": {
     "cloud_shutdown": {
-      "title": "Victor Smart-Kill-molnet stängs vid utgången av 2026",
-      "description": "Victor har meddelat att molntjänsten för Smart-Kill upphör vid ingången av 2027. Då slutar den här integrationen att fungera, och den kommer inte att uppdateras mer.\n\nAndra har gjort lokala alternativ. De som behåller fällans ursprungliga firmware behöver varje fällas token. **Hämta ut dina token nu, medan molnet fortfarande är igång, för säkerhets skull.** Fällan skickar sin token med varje rapport, så den kan oftast också hämtas ut senare. Men en fälla som loggar in på nytt, till exempel efter att wifi har ändrats eller fällan har återställts, kan bara få sin token från molnet. Följ länken nedan för alternativen och hur du hämtar ut token."
+      "title": "Victor har meddelat att Smart-Kill-molnet läggs ned",
+      "description": "Victor har meddelat att molntjänsten för Smart-Kill upphör vid ingången av 2027. Om det sker slutar den här integrationen att fungera. Den får rättelser så länge molnet är i drift, men inga nya funktioner.\n\nAndra har gjort lokala alternativ. De som behåller fällans ursprungliga firmware behöver varje fällas token. **Hämta ut dina token nu, medan molnet fortfarande är igång, för säkerhets skull.** Fällan skickar sin token med varje rapport, så den kan oftast också hämtas ut senare. Men en fälla som loggar in på nytt, till exempel efter att wifi har ändrats eller fällan har återställts, kan bara få sin token från molnet. Följ länken nedan för alternativen och hur du hämtar ut token."
     }
   }
 }
