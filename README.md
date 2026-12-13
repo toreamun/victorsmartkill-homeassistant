@@ -18,7 +18,7 @@ Home Assistant integration for Victor Smart-Kill WI-FI electronic mouse and rat 
 
 ## End of life: Victor cloud shutdown
 
-Victor has announced that the Smart-Kill cloud service ends at the start of 2027 (see [issue #72](https://github.com/toreamun/victorsmartkill-homeassistant/issues/72)). This integration depends on that cloud and will stop working if it shuts down. It gets fixes while the cloud runs, but no new features. The repository will be archived only once the cloud has actually shut down.
+Victor has announced that the Smart-Kill cloud service ends at the start of 2027. There is no announcement on victorpest.com. Victor has told customers by email, and users have shared the emails in issue #72: the [first notice](https://github.com/toreamun/victorsmartkill-homeassistant/issues/72) in August 2025, the [postponement by one year](https://github.com/toreamun/victorsmartkill-homeassistant/issues/72#issuecomment-3433507977) in October 2025, and a [reply from customer service](https://github.com/toreamun/victorsmartkill-homeassistant/issues/72#issuecomment-6319739809) in October 2026: "continued support for smart functionality will no longer be available beginning in 2027". This integration depends on that cloud and will stop working if it shuts down. It gets fixes while the cloud runs, but no new features. The repository will be archived only once the cloud has actually shut down.
 
 Others have made local alternatives. They are independent projects. I cannot vouch for them or give support for them:
 
