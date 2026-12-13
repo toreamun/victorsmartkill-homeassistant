@@ -2,4 +2,4 @@
 # Pins homeassistant to the same version
 pytest-homeassistant==2026.12.2
 # Must match the requirement in custom_components/victorsmartkill/manifest.json
-victor-smart-kill==1.1.2
+victor-smart-kill==1.1.3
