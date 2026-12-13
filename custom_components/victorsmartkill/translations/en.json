@@ -42,8 +42,8 @@
   },
   "issues": {
     "cloud_shutdown": {
-      "title": "Victor Smart-Kill cloud shuts down at the end of 2026",
-      "description": "Victor has announced that the Smart-Kill cloud service ends at the start of 2027. This integration will then stop working and will not be updated further.\n\nLocal alternatives made by others exist. The ones that keep the trap's original firmware need each trap's token. **Capture the tokens now, while the cloud is still running, to be safe.** A trap sends its token with every report, so it can usually also be captured later. But a trap that logs in again, for example after a Wi-Fi change or a reset, can only get its token from the cloud. Select **Learn more** for the alternatives and how to capture the token."
+      "title": "Victor has announced the end of the Smart-Kill cloud",
+      "description": "Victor has announced that the Smart-Kill cloud service ends at the start of 2027. If it does, this integration stops working. It gets fixes while the cloud runs, but no new features.\n\nLocal alternatives made by others exist. The ones that keep the trap's original firmware need each trap's token. **Capture the tokens now, while the cloud is still running, to be safe.** A trap sends its token with every report, so it can usually also be captured later. But a trap that logs in again, for example after a Wi-Fi change or a reset, can only get its token from the cloud. Select **Learn more** for the alternatives and how to capture the token."
     }
   }
 }

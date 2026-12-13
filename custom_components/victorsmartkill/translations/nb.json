@@ -44,8 +44,8 @@
   },
   "issues": {
     "cloud_shutdown": {
-      "title": "Victor Smart-Kill-skyen stenger ved utgangen av 2026",
-      "description": "Victor har kunngjort at skytjenesten for Smart-Kill avsluttes ved inngangen til 2027. Da slutter denne integrasjonen å virke, og den blir ikke oppdatert mer.\n\nAndre har laget lokale alternativer. De som beholder fellens opprinnelige fastvare, trenger tokenet til hver felle. **Hent ut tokenene nå, mens skyen fortsatt kjører, for sikkerhets skyld.** Fella sender tokenet med hver rapport, så det kan som regel også hentes ut senere. Men en felle som logger inn på nytt, for eksempel etter at WiFi er endret eller fella er tilbakestilt, kan bare få tokenet fra skyen. Følg lenken nedenfor for alternativene og hvordan du henter ut tokenet."
+      "title": "Victor har varslet at Smart-Kill-skyen legges ned",
+      "description": "Victor har kunngjort at skytjenesten for Smart-Kill avsluttes ved inngangen til 2027. Skjer det, slutter denne integrasjonen å virke. Den får rettelser så lenge skyen er i drift, men ingen nye funksjoner.\n\nAndre har laget lokale alternativer. De som beholder fellens opprinnelige fastvare, trenger tokenet til hver felle. **Hent ut tokenene nå, mens skyen fortsatt kjører, for sikkerhets skyld.** Fella sender tokenet med hver rapport, så det kan som regel også hentes ut senere. Men en felle som logger inn på nytt, for eksempel etter at WiFi er endret eller fella er tilbakestilt, kan bare få tokenet fra skyen. Følg lenken nedenfor for alternativene og hvordan du henter ut tokenet."
     }
   }
 }
